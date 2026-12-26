@@ -52,6 +52,30 @@
     document.addEventListener("keydown", (e) => { if (lb.hidden) return;
       if (e.key === "Escape") closeLb(); else if (e.key === "ArrowLeft") show(cur - 1); else if (e.key === "ArrowRight") show(cur + 1); });
   }
+  // the headline types itself in (the whole text stays in the page for search engines and screen readers)
+  const heroH1 = document.querySelector(".hero h1");
+  if (heroH1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const parts = [...heroH1.childNodes].map((n) => ({ grad: n.nodeType === 1 && n.classList.contains("grad"),
+      text: n.textContent.replace(/\s+/g, " ") })).filter((p) => p.text.length);
+    if (parts.length && !parts[0].grad) parts[0].text = parts[0].text.replace(/^ /, "");
+    heroH1.setAttribute("aria-label", heroH1.textContent.replace(/\s+/g, " ").trim());
+    const ghost = document.createElement("span");  // an invisible copy keeps the final size: nothing moves while it types
+    ghost.className = "type-ghost"; ghost.setAttribute("aria-hidden", "true"); ghost.innerHTML = heroH1.innerHTML;
+    heroH1.textContent = ""; heroH1.classList.add("typing"); heroH1.appendChild(ghost);
+    const wrap = document.createElement("span"); wrap.className = "type-live"; wrap.setAttribute("aria-hidden", "true"); heroH1.appendChild(wrap);
+    const caret = document.createElement("span"); caret.className = "caret";
+    const spans = parts.map((p) => { const s = document.createElement("span"); if (p.grad) s.className = "grad"; wrap.appendChild(s); return s; });
+    let pi = 0, ci = 0;
+    const typeStep = () => {
+      while (pi < parts.length && ci >= parts[pi].text.length) { pi++; ci = 0; }
+      if (pi >= parts.length) { wrap.appendChild(caret); setTimeout(() => caret.classList.add("done"), 2600); return; }
+      spans[pi].textContent = parts[pi].text.slice(0, ++ci);
+      spans[pi].after(caret);
+      setTimeout(typeStep, parts[pi].text[ci - 1] === " " ? 30 : 55 + Math.random() * 45);
+    };
+    wrap.appendChild(caret);
+    setTimeout(typeStep, 400);
+  }
   const nav = document.getElementById("nav");
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
