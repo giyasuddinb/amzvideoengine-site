@@ -11,6 +11,13 @@
   const links = document.getElementById("links");
   document.getElementById("burger").onclick = () => links.classList.toggle("open");
   links.querySelectorAll("a").forEach((a) => (a.onclick = () => links.classList.remove("open")));
+  // the line under the menu item you clicked -- and under the section you are reading
+  const navLinks = [...links.querySelectorAll('a[href^="#"]')];
+  const mark = (id) => navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+  navLinks.forEach((a) => a.addEventListener("click", () => mark(a.getAttribute("href").slice(1))));
+  const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) mark(e.target.id); }),
+                                       { rootMargin: "-45% 0px -50% 0px" });
+  navLinks.forEach((a) => { const s = document.getElementById(a.getAttribute("href").slice(1)); if (s) spy.observe(s); });
   const nav = document.getElementById("nav");
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -35,4 +42,36 @@
     if (img) img.onerror = () => { img.closest(".frame").style.visibility = "hidden"; };
   });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // "Open the app" -> the buy form; it goes to the seller's Google Sheet, which emails the seller
+  const CONTACT_URL = "https://script.google.com/macros/s/AKfycbzh5Kdaa6c4_cVURzcE_94m8KLvaNIFv1h-6e9RyhadzFLpkc35HkjwmhSTr-KOzZnSMQ/exec";
+  const dlg = document.getElementById("buyDlg"), form = document.getElementById("buyForm"), msg = document.getElementById("bMsg");
+  const send = document.getElementById("bSend");
+  const say = (t, ok) => { msg.textContent = t || ""; msg.className = "msg" + (t ? (ok ? " ok" : " err") : ""); };
+  const openBuy = (e) => { if (e) e.preventDefault(); say(""); if (!dlg.open) dlg.showModal(); setTimeout(() => document.getElementById("bName").focus(), 60); };
+  document.querySelectorAll("[data-buy]").forEach((a) => a.addEventListener("click", openBuy));
+  document.getElementById("buyClose").onclick = () => dlg.close();
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });  // a click outside the form
+  if (location.hash === "#buy") openBuy();
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const body = { action: "contact", name: String(f.get("name") || "").trim(), email: String(f.get("email") || "").trim().toLowerCase(),
+                   whatsapp: String(f.get("whatsapp") || "").replace(/[^\d+]/g, ""), api: f.get("api") === "seller" ? "seller" : "own",
+                   website: String(f.get("website") || "") };
+    if (body.name.length < 2) return say("Write your name.");
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,24}$/.test(body.email)) return say("Write a valid email, like name@example.com.");
+    if (!/^\+?\d{7,15}$/.test(body.whatsapp)) return say("Write your WhatsApp number with the country code, like +8801712345678.");
+    if (!CONTACT_URL) return say("The form is not connected yet. Please try again later.");
+    send.disabled = true; say("Sending\u2026", true);
+    try {
+      const r = await fetch(CONTACT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || "Could not send. Try again.");
+      form.reset();
+      say("\u2713 Sent! The seller will contact you soon on WhatsApp or email.", true);
+    } catch (err) {
+      say(err && err.message && !/fetch|network|JSON/i.test(err.message) ? err.message : "Could not send. Check your internet and try again.");
+    } finally { send.disabled = false; }
+  };
 })();

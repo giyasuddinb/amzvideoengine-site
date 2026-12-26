@@ -21,14 +21,15 @@
     <a class="brand" href="#"><span class="logo">&#9654;</span><span>AmzVideo<b>Engine</b></span></a>
     <nav class="links" id="links">
       <a href="#samples">Samples</a>
+      <a href="#types">Video types</a>
       <a href="#features">Features</a>
+      <a href="#providers">AI providers</a>
       <a href="#how">How it works</a>
-      <a href="#templates">Templates</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-act">
       <button class="icon-btn" id="themeBtn" title="Light / dark" aria-label="Light or dark">&#9680;</button>
-      <a class="btn primary" id="navCta" href="https://github.com/giyasuddinb/AmzVideoEngine-/releases/latest">Open the app</a>
+      <a class="btn primary" id="navCta" href="#buy" data-buy>Open the app</a>
       <button class="icon-btn burger" id="burger" aria-label="Menu">&#9776;</button>
     </div>
   </div>
@@ -42,15 +43,16 @@
       <div class="hero-text reveal">
         <span class="pill"><span class="dot"></span> AI video studio for Amazon affiliate creators</span>
         <h1>Amazon product review videos, <span class="grad">made in minutes</span>.</h1>
-        <p class="lead">Type a keyword, paste a few ASINs. AmzVideoEngine writes the script, records the voice, edits a
-          countdown video with captions and product titles, cuts vertical Shorts and writes SEO-ready YouTube text
-          with your affiliate links.</p>
+        <p class="lead">Paste an Amazon ASIN or product link &mdash; or a keyword with 5&ndash;10 ASINs. AmzVideoEngine checks the
+          products on Amazon, writes the script, records a natural voice, edits the video with captions and product
+          titles, cuts vertical Shorts and writes SEO-ready YouTube text with your affiliate links. A Windows app that
+          runs on your own computer.</p>
         <div class="cta">
-          <a class="btn primary big" id="heroCta" href="https://github.com/giyasuddinb/AmzVideoEngine-/releases/latest">Open the app &rarr;</a>
+          <a class="btn primary big" id="heroCta" href="#buy" data-buy>Open the app &rarr;</a>
           <a class="btn ghost big" id="heroJoin" href="https://github.com/giyasuddinb/AmzVideoEngine-">View on GitHub</a>
         </div>
         <ul class="ticks">
-          <li>Countdown video 16:9</li><li>Shorts 9:16</li><li>Title, description, 15 tags</li>
+          <li>Product review 16:9</li><li>CountDown 16:9</li><li>Shorts 9:16</li><li>Title, description, 15 tags</li>
         </ul>
       </div>
       <div class="hero-art reveal">
@@ -100,6 +102,31 @@
     </div>
   </section>
 
+  <!-- VIDEO TYPES -->
+  <section class="sec alt" id="types">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Video types</span>
+        <h2>Three kinds of video, one click each</h2>
+        <p>Pick a tab on the Create page. Your channel, voice, AI and output folder stay the same for all three.</p>
+      </div>
+      <div class="grid3">
+        <article class="card type reveal"><div class="ic">&#11088;</div><h3>Single product review</h3>
+          <p>One product, told well: a hook that grabs viewers, an honest review from the product facts, and a clear verdict.</p>
+          <ul class="ticks2"><li>One ASIN or Amazon product link</li><li>16:9, about 1&ndash;3 minutes</li>
+            <li>Hook &rarr; review &rarr; verdict</li><li>3 thumbnail prompts + YouTube text</li></ul></article>
+        <article class="card type reveal"><div class="ic">&#127942;</div><h3>CountDown video</h3>
+          <p>The classic &ldquo;best X&rdquo; list: products ranked to number one, each with its own script, picture moves and title.</p>
+          <ul class="ticks2"><li>A keyword + 5&ndash;10 ASINs per line</li><li>16:9, ranked #N &rarr; #1</li>
+            <li>Many lines at once (batch)</li><li>Optional: a Short for every product</li></ul></article>
+        <article class="card type reveal"><div class="ic">&#128241;</div><h3>Shorts</h3>
+          <p>A fast vertical video for YouTube Shorts, Reels and TikTok, with its own design and big captions.</p>
+          <ul class="ticks2"><li>One ASIN or Amazon product link</li><li>9:16, 1080&times;1920, under a minute</li>
+            <li>Word-by-word captions</li><li>3 vertical thumbnail prompts</li></ul></article>
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURES -->
   <section class="sec" id="features">
     <div class="wrap">
@@ -125,8 +152,53 @@
           <p>Pick a template or design your own: colours, fonts, captions and title animations, with a live preview and a 5-second sample with voice.</p></article>
         <article class="card reveal"><div class="ic">&#128260;</div><h3>Never starts over</h3>
           <p>Stop any time and press Retry: the video goes on from the step where it stopped. When one AI is busy, a backup takes over on its own.</p></article>
-        <article class="card reveal"><div class="ic">&#128101;</div><h3>Made for a team</h3>
-          <p>Runs on your own computer. The admin gives people a login; everyone makes videos for their channel from any device on the network.</p></article>
+        <article class="card reveal"><div class="ic">&#128187;</div><h3>Runs on your computer</h3>
+          <p>A Windows 10/11 app: your videos, keys and channels stay on your own PC. One license key, made for your computer.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI PROVIDERS (like the app's API & Credits page) -->
+  <section class="sec" id="providers">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">AI providers</span>
+        <h2>Make videos with the AI you choose</h2>
+        <p>All keys go on one page in the app &mdash; API &amp; Credits. Add only the ones you want; when one is busy, the next takes over.</p>
+      </div>
+      <div class="provs">
+        <article class="prov reveal"><div class="prov-top"><span class="plogo" style="--c:#FF9900">a</span>
+          <div><h3>Amazon Creators API</h3><span class="chips"><i>Product data</i><i>Pictures</i></span></div></div>
+          <p>Reads each product's title, features and photos straight from Amazon, and adds your partner tag to every link.</p>
+          <span class="need">Needs: Credential ID, secret, partner tag</span></article>
+        <article class="prov reveal"><div class="prov-top"><span class="plogo" style="--c:#4285F4">V</span>
+          <div><h3>Google Vertex AI</h3><span class="chips"><i>Script</i><i>Voice</i><i>Picture matching</i></span></div></div>
+          <p>Gemini models on Google Cloud: writes the scripts, matches pictures to the words and speaks with natural voices.</p>
+          <span class="need">Needs: Project ID + service-account JSON</span></article>
+        <article class="prov reveal"><div class="prov-top"><span class="plogo" style="--c:#8E75FF">G</span>
+          <div><h3>Gemini API</h3><span class="chips"><i>Script</i><i>Voice</i></span></div></div>
+          <p>The quickest start: one key from Google AI Studio for scripts and Gemini voices (TTS).</p>
+          <span class="need">Needs: an API key</span></article>
+        <article class="prov reveal"><div class="prov-top"><span class="plogo" style="--c:#6467F2">O</span>
+          <div><h3>OpenRouter</h3><span class="chips"><i>Script</i><i>Backup</i></span></div></div>
+          <p>Hundreds of models behind one key &mdash; free ones too. A handy backup when your main AI is busy.</p>
+          <span class="need">Needs: an API key</span></article>
+        <article class="prov reveal"><div class="prov-top"><span class="plogo" style="--c:#F55036">q</span>
+          <div><h3>Groq</h3><span class="chips"><i>Script</i><i>Backup</i></span></div></div>
+          <p>Very fast open models for scripts, hooks and YouTube text, with a free tier.</p>
+          <span class="need">Needs: an API key</span></article>
+        <article class="prov reveal"><div class="prov-top"><span class="plogo" style="--c:#111111">11</span>
+          <div><h3>ElevenLabs</h3><span class="chips"><i>Voice</i></span></div></div>
+          <p>Studio-quality voices with style and emotion &mdash; pick any voice from your ElevenLabs library.</p>
+          <span class="need">Needs: an API key</span></article>
+        <article class="prov reveal"><div class="prov-top"><span class="plogo" style="--c:#34A853">T</span>
+          <div><h3>Google Cloud TTS</h3><span class="chips"><i>Voice</i></span></div></div>
+          <p>Google's Chirp and Neural2 voices in many accents, on your Google Cloud project.</p>
+          <span class="need">Needs: an API key or the Vertex service account</span></article>
+        <article class="prov own reveal"><div class="prov-top"><span class="plogo" style="--c:#8A2BE2">&#9733;</span>
+          <div><h3>Your API or the seller's</h3><span class="chips"><i>Your choice</i></span></div></div>
+          <p>Use your own keys with no limits from us &mdash; or use the seller's API, with a daily limit, and add no keys at all.</p>
+          <span class="need">Choose it in the form when you get the app</span></article>
       </div>
     </div>
   </section>
@@ -139,7 +211,7 @@
         <h2>From keyword to upload in four steps</h2>
       </div>
       <ol class="steps">
-        <li class="reveal"><span class="num">1</span><h3>Add your products</h3><p>A keyword and up to 10 Amazon ASINs &mdash; or many lines at once in Batch mode.</p></li>
+        <li class="reveal"><span class="num">1</span><h3>Add your products</h3><p>One ASIN or product link for a review or a Short &mdash; or a keyword with 5&ndash;10 ASINs for a CountDown.</p></li>
         <li class="reveal"><span class="num">2</span><h3>Check them</h3><p>See every product's picture and name. Create unlocks when they are found.</p></li>
         <li class="reveal"><span class="num">3</span><h3>Create</h3><p>Script, voice, editing and Shorts are made for you while you watch each step.</p></li>
         <li class="reveal"><span class="num">4</span><h3>Upload</h3><p>Download the video and paste the ready title, description and tags into YouTube.</p></li>
@@ -166,12 +238,18 @@
   <section class="sec alt" id="faq">
     <div class="wrap narrow">
       <div class="sec-head reveal"><span class="kicker">FAQ</span><h2>Questions</h2></div>
+      <details class="reveal"><summary>How do I get AmzVideoEngine?</summary>
+        <p>Press &ldquo;Open the app&rdquo; and fill in the short form (name, email, WhatsApp number and whether you want your own API or the seller's). The seller contacts you with the download and your license key.</p></details>
+      <details class="reveal"><summary>What computer do I need?</summary>
+        <p>Windows 10 or 11 (64-bit) and an internet connection. The app runs on your own PC and opens in your browser.</p></details>
+      <details class="reveal"><summary>Can I use one key on two computers?</summary>
+        <p>No. A license key works only on the computer where your account was made. A new download or a new version on that same computer keeps working: just sign in.</p></details>
       <details class="reveal"><summary>What do I need to start?</summary>
         <p>An account: press &ldquo;Create an account&rdquo;, fill in your name, username, email and password, and sign in once the admin approves it. Then a keyword and a few Amazon ASINs &mdash; the rest is done for you.</p></details>
       <details class="reveal"><summary>Where are my videos saved?</summary>
         <p>On the computer that runs AmzVideoEngine. You download them from "Your videos" together with the youtube.txt file.</p></details>
       <details class="reveal"><summary>Which AI does it use?</summary>
-        <p>Google Vertex AI / Gemini for scripts and voice by default, with free backups (OpenRouter, Groq) and ElevenLabs voices as options. The progress card shows which one made each part.</p></details>
+        <p>The one you choose: Google Vertex AI or the Gemini API for scripts and voice, OpenRouter and Groq as backups, ElevenLabs or Google Cloud TTS for voices, and the Amazon Creators API for product data &mdash; see AI providers above. The progress card shows which one made each part.</p></details>
       <details class="reveal"><summary>Are affiliate links and the disclosure included?</summary>
         <p>Yes. Every product in the description gets your Amazon link with your tag, and the Amazon Associates disclosure is added for you.</p></details>
       <details class="reveal"><summary>What if a video stops halfway?</summary>
@@ -183,11 +261,31 @@
   <section class="final">
     <div class="wrap final-in reveal">
       <h2>Ready to make your next review video?</h2>
-      <p>Sign in and turn a keyword into a finished countdown video and Shorts.</p>
-      <a class="btn light big" id="finalCta" href="https://github.com/giyasuddinb/AmzVideoEngine-/releases/latest">Open the app &rarr;</a>
+      <p>Fill in a short form and the seller sends you the app and your license key.</p>
+      <a class="btn light big" id="finalCta" href="#buy" data-buy>Open the app &rarr;</a>
     </div>
   </section>
 </main>
+
+<!-- BUY: "Open the app" on the public site opens this form; it goes to the seller's email -->
+<dialog class="buy" id="buyDlg" aria-labelledby="buyTitle">
+  <form class="buy-in" id="buyForm" novalidate>
+    <button class="x" type="button" id="buyClose" aria-label="Close">&times;</button>
+    <span class="kicker">Get the app</span>
+    <h2 id="buyTitle">Want AmzVideoEngine?</h2>
+    <p class="muted">Fill this in and the seller contacts you with the download and your license key.</p>
+    <label>Name<input id="bName" name="name" maxlength="80" autocomplete="name" placeholder="e.g. Rahim Uddin" required></label>
+    <label>Email<input id="bEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" required></label>
+    <label>WhatsApp number<input id="bWa" name="whatsapp" type="tel" maxlength="20" autocomplete="tel" placeholder="+8801712345678" required></label>
+    <fieldset class="apis"><legend>API</legend>
+      <label class="opt"><input type="radio" name="api" value="own" checked><span><b>My own API</b><small>I add my own keys</small></span></label>
+      <label class="opt"><input type="radio" name="api" value="seller"><span><b>Seller's API</b><small>No keys, a daily limit</small></span></label>
+    </fieldset>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn primary big" id="bSend" type="submit">Send</button>
+    <p class="msg" id="bMsg" role="status"></p>
+  </form>
+</dialog>
 
 <footer class="foot">
   <div class="wrap foot-in">
