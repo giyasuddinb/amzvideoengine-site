@@ -24,15 +24,33 @@
     const shots = JSON.parse(document.getElementById("tourData").textContent);
     const img = document.getElementById("tourImg"), base = img.getAttribute("src").replace(/[^/]+$/, "");
     shots.forEach((s) => { const p = new Image(); p.src = base + s.img + ".jpg"; });  // ready before a click
+    const pick = (i) => {  // show tab i (also after the big view moved to another page)
+      const b = tourTabs.querySelector('button[data-shot="' + i + '"]'); if (!b || b.classList.contains("on")) return; b.click(); };
     tourTabs.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-shot]"); if (!b) return;
-      const s = shots[+b.dataset.shot];
+      const s = shots[+b.dataset.shot]; cur = +b.dataset.shot;
       tourTabs.querySelectorAll("button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
       img.classList.add("fade");
       setTimeout(() => { img.src = base + s.img + ".jpg"; img.alt = s.title.replace(/&[^;]+;/g, " ") + " page of AmzVideoEngine";
         document.getElementById("tourTitle").innerHTML = s.title; document.getElementById("tourText").innerHTML = s.text;
         img.classList.remove("fade"); }, 160);
     });
+    // click the picture: the whole page, big and scrollable (‹ › or the arrow keys for the other pages)
+    const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbScroll = document.getElementById("lbScroll");
+    let cur = 0;
+    const show = (i) => { cur = (i + shots.length) % shots.length; const s = shots[cur];
+      lbImg.src = base + s.img + ".jpg"; lbImg.alt = s.title.replace(/&[^;]+;/g, " ") + " page of AmzVideoEngine";
+      document.getElementById("lbTitle").innerHTML = s.title; document.getElementById("lbCount").textContent = (cur + 1) + " / " + shots.length;
+      lbScroll.scrollTop = 0; };
+    const openLb = () => { show(cur); lb.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus(); };
+    const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; pick(cur); };
+    document.getElementById("tourOpen").addEventListener("click", openLb);
+    document.getElementById("lbClose").addEventListener("click", closeLb);
+    document.getElementById("lbPrev").addEventListener("click", () => show(cur - 1));
+    document.getElementById("lbNext").addEventListener("click", () => show(cur + 1));
+    lbScroll.addEventListener("click", (e) => { if (e.target === lbScroll) closeLb(); });  // a click beside the picture
+    document.addEventListener("keydown", (e) => { if (lb.hidden) return;
+      if (e.key === "Escape") closeLb(); else if (e.key === "ArrowLeft") show(cur - 1); else if (e.key === "ArrowRight") show(cur + 1); });
   }
   const nav = document.getElementById("nav");
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);

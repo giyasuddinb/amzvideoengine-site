@@ -171,8 +171,28 @@ h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15; letter-spacing: -.0
 .tour-shot .frame-bar span:nth-child(1) { background: #FF5F57; } .tour-shot .frame-bar span:nth-child(2) { background: #FEBC2E; }
 .tour-shot .frame-bar span:nth-child(3) { background: #28C840; }
 .tour-shot .frame-bar b { margin-left: 10px; font: 500 12.5px var(--font-ui); color: #9A97AE; }
-.tour-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: opacity .25s ease; }
+.tour-open { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.tour-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: opacity .25s ease; }
 .tour-shot img.fade { opacity: .15; }
+.tour-hint { position: absolute; right: 16px; bottom: 16px; padding: 9px 14px; border-radius: 999px; font: 700 13.5px var(--font-ui);
+  color: #fff; background: rgba(20, 12, 40, .78); backdrop-filter: blur(6px); box-shadow: 0 8px 24px rgba(0,0,0,.3);
+  transition: transform .2s, background .2s; }
+.tour-open:hover .tour-hint { transform: translateY(-2px); background: linear-gradient(135deg, var(--accent), #A43BEF); }
+.tour-open::after { content: ""; position: absolute; inset: auto 0 0 0; height: 90px; pointer-events: none;
+  background: linear-gradient(transparent, rgba(11, 10, 18, .35)); }
+
+/* the whole page, big: scroll down to see it all */
+.lb { position: fixed; inset: 0; z-index: 200; background: rgba(8, 5, 16, .9); backdrop-filter: blur(6px); display: flex; flex-direction: column; }
+.lb[hidden] { display: none; }
+.lb-bar { display: flex; align-items: center; gap: 12px; padding: 12px 18px; color: #fff; border-bottom: 1px solid rgba(255,255,255,.1); }
+.lb-bar b { font: 700 16px var(--font-display); }
+.lb-count { color: rgba(255,255,255,.6); font-size: 13px; }
+.lb-btns { margin-left: auto; display: flex; gap: 8px; }
+.lb-btns button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08);
+  color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.lb-btns button:hover { background: var(--accent); border-color: var(--accent); }
+.lb-scroll { flex: 1; overflow: auto; padding: 20px; }
+.lb-scroll img { display: block; width: min(1600px, 100%); height: auto; margin: 0 auto; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 .tour-cap { text-align: center; max-width: 720px; margin: 20px auto 0; }
 .tour-cap h3 { margin: 0 0 6px; font-size: 20px; }
 .tour-cap p { margin: 0; color: var(--muted); }

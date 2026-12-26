@@ -148,7 +148,10 @@
         </div>
         <figure class="tour-shot">
           <div class="frame-bar"><span></span><span></span><span></span><b>localhost &middot; AmzVideoEngine</b></div>
-          <img id="tourImg" src="assets/tour/create-review.jpg" width="1600" height="1000" alt="Create &mdash; Single product review page of AmzVideoEngine">
+          <button type="button" class="tour-open" id="tourOpen" aria-label="See the whole page">
+            <img id="tourImg" src="assets/tour/create-review.jpg" width="1600" height="1000" alt="Create &mdash; Single product review page of AmzVideoEngine">
+            <span class="tour-hint">&#10530; Click to see the whole page</span>
+          </button>
         </figure>
         <div class="tour-cap"><h3 id="tourTitle">Create &mdash; Single product review</h3><p id="tourText">Paste one ASIN or Amazon link, check it on Amazon, and the 16:9 review is made. Your videos and every step's progress sit on the right.</p></div>
       </div>
@@ -304,6 +307,15 @@
     </div>
   </section>
 </main>
+
+<!-- the whole page of a tour picture, big and scrollable -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-bar"><b id="lbTitle"></b><span class="lb-count" id="lbCount"></span>
+    <span class="lb-btns"><button type="button" id="lbPrev" aria-label="Previous page">&#8249;</button>
+      <button type="button" id="lbNext" aria-label="Next page">&#8250;</button>
+      <button type="button" id="lbClose" aria-label="Close">&times;</button></span></div>
+  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
+</div>
 
 <!-- BUY: "Open the app" on the public site opens this form; it goes to the seller's email -->
 <dialog class="buy" id="buyDlg" aria-labelledby="buyTitle">
