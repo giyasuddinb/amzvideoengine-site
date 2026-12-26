@@ -1,0 +1,38 @@
+// AmzVideoEngine -- public home page (static site): theme, menu, template previews, reveal-on-scroll.
+"use strict";
+(function () {
+  const root = document.documentElement;
+  if (localStorage.getItem("lite_theme") === "light") root.classList.remove("dark");
+  document.getElementById("themeBtn").onclick = () => {
+    const dark = !root.classList.contains("dark");
+    root.classList.toggle("dark", dark);
+    localStorage.setItem("lite_theme", dark ? "dark" : "light");
+  };
+  const links = document.getElementById("links");
+  document.getElementById("burger").onclick = () => links.classList.toggle("open");
+  links.querySelectorAll("a").forEach((a) => (a.onclick = () => links.classList.remove("open")));
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+
+  const TEMPLATES = [{"id": "default", "name": "Default (Sunset)", "description": "Sunset colours, glass product title, channel name top right, 4-word Montserrat captions with an orange word.", "short": true}, {"id": "cherry-mint", "name": "Cherry Mint", "description": "Maroon title card with cream text, mint channel name and border, brick-red number, caption word and SUBSCRIBE.", "short": true}, {"id": "electric-blue", "name": "Electric Blue", "description": "Indigo title card with lime text, lime channel name, sky-blue border, royal-blue number, caption word and SUBSCRIBE.", "short": true}, {"id": "orchid-pink", "name": "Orchid Pink", "description": "Deep orchid title card with blush-pink text, pink channel name and border, orchid number and caption word.", "short": true}];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const box = document.getElementById("tpls");
+  if (box) {
+    box.innerHTML = TEMPLATES.map((t) => `<article class="tpl reveal">
+        <div class="pics"><img class="v" loading="lazy" src="assets/templates/${t.id}/video.png" alt="${esc(t.name)} video style">
+          ${t.short ? `<img class="s" loading="lazy" src="assets/templates/${t.id}/short.png" alt="${esc(t.name)} Shorts style">` : ""}</div>
+        <div class="meta"><h3>${esc(t.name)}</h3><p>${esc(t.description)}</p></div></article>`).join("");
+    if (!TEMPLATES.length) document.getElementById("templates").style.display = "none";
+  }
+  ["heroVideo", "heroShort"].forEach((id) => {
+    const img = document.getElementById(id);
+    if (img) img.onerror = () => { img.closest(".frame").style.visibility = "hidden"; };
+  });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+})();

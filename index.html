@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmzVideoEngine — Amazon product review videos in minutes</title>
+<meta name="description" content="AmzVideoEngine turns a keyword and a few Amazon ASINs into a finished countdown review video and vertical Shorts: script, voice, editing, captions and SEO-ready YouTube text.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238A2BE2'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/home.css">
+<script>
+  // an old link like /#/create opens that page of the app
+  if (location.hash.startsWith("#/")) location.replace("/app" + location.hash);
+  document.documentElement.classList.toggle("dark", (localStorage.getItem("lite_theme") ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark");
+</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#"><span class="logo">&#9654;</span><span>AmzVideo<b>Engine</b></span></a>
+    <nav class="links" id="links">
+      <a href="#samples">Samples</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#templates">Templates</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-act">
+      <button class="icon-btn" id="themeBtn" title="Light / dark" aria-label="Light or dark">&#9680;</button>
+      <a class="btn primary" id="navCta" href="https://github.com/giyasuddinb/AmzVideoEngine-/releases/latest">Open the app</a>
+      <button class="icon-btn burger" id="burger" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="wrap hero-in">
+      <div class="hero-text reveal">
+        <span class="pill"><span class="dot"></span> AI video studio for Amazon affiliate creators</span>
+        <h1>Amazon product review videos, <span class="grad">made in minutes</span>.</h1>
+        <p class="lead">Type a keyword, paste a few ASINs. AmzVideoEngine writes the script, records the voice, edits a
+          countdown video with captions and product titles, cuts vertical Shorts and writes SEO-ready YouTube text
+          with your affiliate links.</p>
+        <div class="cta">
+          <a class="btn primary big" id="heroCta" href="https://github.com/giyasuddinb/AmzVideoEngine-/releases/latest">Open the app &rarr;</a>
+          <a class="btn ghost big" id="heroJoin" href="https://github.com/giyasuddinb/AmzVideoEngine-">View on GitHub</a>
+        </div>
+        <ul class="ticks">
+          <li>Countdown video 16:9</li><li>Shorts 9:16</li><li>Title, description, 15 tags</li>
+        </ul>
+      </div>
+      <div class="hero-art reveal">
+        <div class="frame main">
+          <div class="frame-bar"><span></span><span></span><span></span><b>best-noise-cancelling-headphones.mp4</b></div>
+          <img id="heroVideo" src="assets/templates/default/video.png" alt="A frame of a countdown review video made with AmzVideoEngine">
+        </div>
+        <div class="frame short"><img id="heroShort" src="assets/templates/default/short.png" alt="A vertical Short made with AmzVideoEngine"></div>
+        <div class="float f1"><b>&#10003; Products checked</b><span>10 of 10 found on Amazon</span></div>
+        <div class="float f2"><b>&#9654; Video ready</b><span>Finished in 6.2 minutes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <section class="strip">
+    <div class="wrap strip-in reveal">
+      <div><b>6</b><span>steps done for you</span></div>
+      <div><b>10</b><span>products per video</span></div>
+      <div><b>2</b><span>formats: video + Shorts</span></div>
+      <div><b>15</b><span>SEO tags, every time</span></div>
+    </div>
+  </section>
+
+  <!-- SAMPLE VIDEOS (made with AmzVideoEngine) -->
+  <section class="sec" id="samples">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Sample videos</span>
+        <h2>Made with AmzVideoEngine</h2>
+        <p>Real videos from the app, straight out of the render: a single product review, a countdown, and a Short.</p>
+      </div>
+      <div class="samples">
+        <figure class="sample reveal">
+          <video controls preload="none" playsinline poster="assets/samples/sample-review.jpg" src="assets/samples/sample-review.mp4"></video>
+          <figcaption><b>Single product review</b><span>16:9 &middot; one product, hook &rarr; review &rarr; verdict &middot; 1:56</span></figcaption>
+        </figure>
+        <figure class="sample reveal">
+          <video controls preload="none" playsinline poster="assets/samples/sample-countdown.jpg" src="assets/samples/sample-countdown.mp4"></video>
+          <figcaption><b>CountDown video</b><span>16:9 &middot; best TV soundbars, ranked &middot; 5:41</span></figcaption>
+        </figure>
+        <figure class="sample vertical reveal">
+          <video controls preload="none" playsinline poster="assets/samples/sample-short.jpg" src="assets/samples/sample-short.mp4"></video>
+          <figcaption><b>Short</b><span>9:16 &middot; one product &middot; 0:35</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Features</span>
+        <h2>Everything a review channel needs, in one place</h2>
+        <p>From an Amazon link to a finished upload pack &mdash; no editing timeline, no voice booth.</p>
+      </div>
+      <div class="grid3">
+        <article class="card reveal"><div class="ic">&#128269;</div><h3>Product check</h3>
+          <p>Paste your keyword and ASINs and check them first: picture, name and status for every product, so the video only starts with products that are really there.</p></article>
+        <article class="card reveal"><div class="ic">&#9997;&#65039;</div><h3>Scripts in your style</h3>
+          <p>A hook, one honest script per product and a verdict that matches who should buy what &mdash; written from the product facts only, in your channel's voice.</p></article>
+        <article class="card reveal"><div class="ic">&#127908;</div><h3>Natural voices</h3>
+          <p>Gemini or ElevenLabs voices with a style and an expression you choose, paced for easy listening.</p></article>
+        <article class="card reveal"><div class="ic">&#127916;</div><h3>Automatic editing</h3>
+          <p>Product photos and clips matched to what the voice says, smooth zoom, word-by-word captions, animated product titles and your channel name.</p></article>
+        <article class="card reveal"><div class="ic">&#128241;</div><h3>Shorts included</h3>
+          <p>One vertical 1080&times;1920 Short per product, with its own design, ready for YouTube Shorts.</p></article>
+        <article class="card reveal"><div class="ic">&#128200;</div><h3>SEO-ready YouTube text</h3>
+          <p>Five title options, a search-friendly description with affiliate links, chapters, disclosure, exactly 15 tags, hashtags and four thumbnail prompts.</p></article>
+        <article class="card reveal"><div class="ic">&#127912;</div><h3>Your own design</h3>
+          <p>Pick a template or design your own: colours, fonts, captions and title animations, with a live preview and a 5-second sample with voice.</p></article>
+        <article class="card reveal"><div class="ic">&#128260;</div><h3>Never starts over</h3>
+          <p>Stop any time and press Retry: the video goes on from the step where it stopped. When one AI is busy, a backup takes over on its own.</p></article>
+        <article class="card reveal"><div class="ic">&#128101;</div><h3>Made for a team</h3>
+          <p>Runs on your own computer. The admin gives people a login; everyone makes videos for their channel from any device on the network.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sec alt" id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">How it works</span>
+        <h2>From keyword to upload in four steps</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="num">1</span><h3>Add your products</h3><p>A keyword and up to 10 Amazon ASINs &mdash; or many lines at once in Batch mode.</p></li>
+        <li class="reveal"><span class="num">2</span><h3>Check them</h3><p>See every product's picture and name. Create unlocks when they are found.</p></li>
+        <li class="reveal"><span class="num">3</span><h3>Create</h3><p>Script, voice, editing and Shorts are made for you while you watch each step.</p></li>
+        <li class="reveal"><span class="num">4</span><h3>Upload</h3><p>Download the video and paste the ready title, description and tags into YouTube.</p></li>
+      </ol>
+      <div class="pipeline reveal">
+        <span>Products</span><i></i><span>Scripts</span><i></i><span>Hook &amp; verdict</span><i></i><span>Voice</span><i></i><span>Render</span><i></i><span>YouTube text</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section class="sec" id="templates">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Templates</span>
+        <h2>A professional look from the first video</h2>
+        <p>Choose a ready-made style or make your own on the Custom design page.</p>
+      </div>
+      <div class="tpls" id="tpls"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec alt" id="faq">
+    <div class="wrap narrow">
+      <div class="sec-head reveal"><span class="kicker">FAQ</span><h2>Questions</h2></div>
+      <details class="reveal"><summary>What do I need to start?</summary>
+        <p>An account: press &ldquo;Create an account&rdquo;, fill in your name, username, email and password, and sign in once the admin approves it. Then a keyword and a few Amazon ASINs &mdash; the rest is done for you.</p></details>
+      <details class="reveal"><summary>Where are my videos saved?</summary>
+        <p>On the computer that runs AmzVideoEngine. You download them from "Your videos" together with the youtube.txt file.</p></details>
+      <details class="reveal"><summary>Which AI does it use?</summary>
+        <p>Google Vertex AI / Gemini for scripts and voice by default, with free backups (OpenRouter, Groq) and ElevenLabs voices as options. The progress card shows which one made each part.</p></details>
+      <details class="reveal"><summary>Are affiliate links and the disclosure included?</summary>
+        <p>Yes. Every product in the description gets your Amazon link with your tag, and the Amazon Associates disclosure is added for you.</p></details>
+      <details class="reveal"><summary>What if a video stops halfway?</summary>
+        <p>Press Retry. Finished steps &mdash; products, scripts, voice clips, rendered shots &mdash; are kept, and it goes on from where it stopped.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="final">
+    <div class="wrap final-in reveal">
+      <h2>Ready to make your next review video?</h2>
+      <p>Sign in and turn a keyword into a finished countdown video and Shorts.</p>
+      <a class="btn light big" id="finalCta" href="https://github.com/giyasuddinb/AmzVideoEngine-/releases/latest">Open the app &rarr;</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#"><span class="logo">&#9654;</span><span>AmzVideo<b>Engine</b></span></a>
+    <p class="muted">Countdown review videos and Shorts for Amazon affiliate creators.</p>
+    <p class="muted small">As an Amazon Associate, a channel earns from qualifying purchases. Amazon is a trademark of Amazon.com, Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
