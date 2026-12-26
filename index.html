@@ -22,6 +22,7 @@
     <nav class="links" id="links">
       <a href="#samples">Samples</a>
       <a href="#types">Video types</a>
+      <a href="#app">The app</a>
       <a href="#features">Features</a>
       <a href="#providers">AI providers</a>
       <a href="#how">How it works</a>
@@ -123,6 +124,44 @@
           <ul class="ticks2"><li>One ASIN or Amazon product link</li><li>9:16, 1080&times;1920, under a minute</li>
             <li>Word-by-word captions</li><li>3 vertical thumbnail prompts</li></ul></article>
       </div>
+    </div>
+  </section>
+
+  <!-- THE APP: what each page looks like (pictures from a demo, fake data) -->
+  <section class="sec alt" id="app">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">The app</span>
+        <h2>See AmzVideoEngine inside</h2>
+        <p>Every page of the app, as it looks on your computer. Click a tab.</p>
+      </div>
+      <div class="tour reveal">
+        <div class="tour-tabs" role="tablist" id="tourTabs">
+          <button type="button" role="tab" data-shot="0" class="on" aria-selected="true">Create &middot; Review</button>
+          <button type="button" role="tab" data-shot="1">Create &middot; CountDown</button>
+          <button type="button" role="tab" data-shot="2">Create &middot; Shorts</button>
+          <button type="button" role="tab" data-shot="3">Templates</button>
+          <button type="button" role="tab" data-shot="4">Custom design</button>
+          <button type="button" role="tab" data-shot="5">API &amp; Credits</button>
+          <button type="button" role="tab" data-shot="6">API keys &amp; models</button>
+          <button type="button" role="tab" data-shot="7">Settings</button>
+        </div>
+        <figure class="tour-shot">
+          <div class="frame-bar"><span></span><span></span><span></span><b>localhost &middot; AmzVideoEngine</b></div>
+          <img id="tourImg" src="assets/tour/create-review.jpg" width="1600" height="1000" alt="Create &mdash; Single product review page of AmzVideoEngine">
+        </figure>
+        <div class="tour-cap"><h3 id="tourTitle">Create &mdash; Single product review</h3><p id="tourText">Paste one ASIN or Amazon link, check it on Amazon, and the 16:9 review is made. Your videos and every step's progress sit on the right.</p></div>
+      </div>
+      <script type="application/json" id="tourData">[
+    {"img": "create-review", "title": "Create &mdash; Single product review", "text": "Paste one ASIN or Amazon link, check it on Amazon, and the 16:9 review is made. Your videos and every step's progress sit on the right."},
+    {"img": "create-countdown", "title": "Create &mdash; CountDown", "text": "One line per video: a keyword and 5&ndash;10 ASINs. Many lines at once make many videos, and Shorts can be added for every product."},
+    {"img": "create-shorts", "title": "Create &mdash; Shorts", "text": "One product in, one vertical 9:16 Short out, with big word-by-word captions."},
+    {"img": "templates", "title": "Templates", "text": "Pick the look of every new video and Short with one click."},
+    {"img": "design", "title": "Custom design", "text": "Change fonts, colours, captions and title animations &mdash; the preview follows at once, and a 5-second sample plays with your voice."},
+    {"img": "credits", "title": "API &amp; Credits &mdash; Overview", "text": "See every AI provider at a glance: what is ready, what was used today, and the order it falls back in."},
+    {"img": "credits-keys", "title": "API &amp; Credits &mdash; API keys &amp; models", "text": "All keys on one page: Amazon Creators API, Vertex AI, Gemini, OpenRouter, Groq, ElevenLabs and Cloud TTS, with the model for each."},
+    {"img": "settings", "title": "Settings &mdash; Channels", "text": "Your channels with their Amazon tags. The video links use the channel you pick on the Create page."}
+  ]</script>
     </div>
   </section>
 

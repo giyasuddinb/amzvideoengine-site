@@ -156,6 +156,27 @@ h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15; letter-spacing: -.0
 .ticks2 li { display: flex; gap: 10px; align-items: baseline; }
 .ticks2 li::before { content: "\2713"; color: var(--ok); font-weight: 800; }
 
+/* the app tour: a tab per page, one big picture */
+.tour { max-width: 1120px; margin: 0 auto; }
+.tour-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 22px; }
+.tour-tabs button { border: 1px solid var(--border); background: var(--card); color: var(--muted); font: 600 13.5px var(--font-ui);
+  padding: 8px 13px; white-space: nowrap; border-radius: 999px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.tour-tabs button:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+.tour-tabs button.on { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--accent), #A43BEF);
+  box-shadow: 0 8px 20px rgba(138, 43, 226, .3); }
+.tour-shot { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: #0B0A12;
+  box-shadow: var(--shadow); }
+.tour-shot .frame-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #16141F; border-bottom: 1px solid #272436; }
+.tour-shot .frame-bar span { width: 11px; height: 11px; border-radius: 50%; background: #3A3650; }
+.tour-shot .frame-bar span:nth-child(1) { background: #FF5F57; } .tour-shot .frame-bar span:nth-child(2) { background: #FEBC2E; }
+.tour-shot .frame-bar span:nth-child(3) { background: #28C840; }
+.tour-shot .frame-bar b { margin-left: 10px; font: 500 12.5px var(--font-ui); color: #9A97AE; }
+.tour-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: opacity .25s ease; }
+.tour-shot img.fade { opacity: .15; }
+.tour-cap { text-align: center; max-width: 720px; margin: 20px auto 0; }
+.tour-cap h3 { margin: 0 0 6px; font-size: 20px; }
+.tour-cap p { margin: 0; color: var(--muted); }
+
 /* AI providers: cards like the app's API & Credits page */
 .provs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .prov { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: flex;

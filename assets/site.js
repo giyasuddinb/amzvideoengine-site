@@ -18,6 +18,22 @@
   const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) mark(e.target.id); }),
                                        { rootMargin: "-45% 0px -50% 0px" });
   navLinks.forEach((a) => { const s = document.getElementById(a.getAttribute("href").slice(1)); if (s) spy.observe(s); });
+  // the app tour: a tab per page of the app, one picture
+  const tourTabs = document.getElementById("tourTabs");
+  if (tourTabs) {
+    const shots = JSON.parse(document.getElementById("tourData").textContent);
+    const img = document.getElementById("tourImg"), base = img.getAttribute("src").replace(/[^/]+$/, "");
+    shots.forEach((s) => { const p = new Image(); p.src = base + s.img + ".jpg"; });  // ready before a click
+    tourTabs.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-shot]"); if (!b) return;
+      const s = shots[+b.dataset.shot];
+      tourTabs.querySelectorAll("button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+      img.classList.add("fade");
+      setTimeout(() => { img.src = base + s.img + ".jpg"; img.alt = s.title.replace(/&[^;]+;/g, " ") + " page of AmzVideoEngine";
+        document.getElementById("tourTitle").innerHTML = s.title; document.getElementById("tourText").innerHTML = s.text;
+        img.classList.remove("fade"); }, 160);
+    });
+  }
   const nav = document.getElementById("nav");
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
