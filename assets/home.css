@@ -123,6 +123,13 @@ h1.typing .type-live { position: absolute; inset: 0; }
 .strip-in b { font-size: 38px; line-height: 1.1; font-weight: 800; background: var(--grad-text);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 .strip-in span { color: var(--text); opacity: .78; font-size: 14px; font-weight: 600; }
+/* count-up + pop-up (set by the page's script; without it everything just shows) */
+.strip-in b { font-variant-numeric: tabular-nums; display: inline-block; }
+.strip-in.count-ready span { opacity: 0; transform: translateY(14px) scale(.6); }
+.strip-in.counting span { animation: popUp .6s cubic-bezier(.34, 1.56, .64, 1) forwards; animation-delay: calc(var(--i) * 160ms + 650ms); }
+.strip-in .hit b { animation: numPop .45s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes popUp { to { opacity: .78; transform: none; } }
+@keyframes numPop { 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
 
 /* sections */
 .sec { padding: 96px 0; }

@@ -76,6 +76,28 @@
     wrap.appendChild(caret);
     setTimeout(typeStep, 400);
   }
+  // the number row: each number counts up from 0 and its words pop up, once, when the row comes into view
+  const strip = document.querySelector(".strip-in");
+  if (strip && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const cells = [...strip.children];
+    strip.classList.add("count-ready");
+    cells.forEach((c, i) => { c.style.setProperty("--i", i); const b = c.querySelector("b"); b.dataset.to = b.textContent.trim(); b.textContent = "0"; });
+    const run = () => {
+      strip.classList.add("counting");
+      cells.forEach((c, i) => {
+        const b = c.querySelector("b"), to = parseInt(b.dataset.to, 10) || 0, wait = 150 + i * 160, dur = 1100 + to * 18;
+        setTimeout(() => {
+          const t0 = Date.now();
+          const finish = () => { clearInterval(timer); b.textContent = b.dataset.to; c.classList.add("hit"); };
+          const timer = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / dur);
+            b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k >= 1) finish(); }, 30);
+          setTimeout(finish, dur + 60);  // always ends on the exact number
+        }, wait);
+      });
+    };
+    const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen.disconnect(); run(); } }, { threshold: 0.4 });
+    seen.observe(strip);
+  }
   const nav = document.getElementById("nav");
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
